@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- ================================================
+         META & TITLE
+         ================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galeri Yelvi Motor - Koleksi Foto Bengkel Motor dan Servis Pelanggan">
+    <title>Galeri | Yelvi Motor</title>
+    
+    <!-- ================================================
+         CSS EXTERNAL
+         ================================================ -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- ================================================
+         CUSTOM STYLE UNTUK GALERI
+         ================================================ -->
+    <style>
+        /* Gallery Item Styling */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--color-dark), var(--color-black));
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(211, 47, 47, 0.3);
+        }
+
+        .gallery-item-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-black) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-item-image {
+            background: linear-gradient(135deg, var(--color-red) 0%, var(--color-red-dark) 100%);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item-overlay-text {
+            text-align: center;
+            color: white;
+        }
+
+        .gallery-item-overlay-text h3 {
+            color: var(--color-red);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .gallery-item-overlay-text p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Gallery Grid */
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .gallery-item {
+                min-height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .gallery-item {
+                min-height: 200px;
+            }
+
+            .gallery-item-image {
+                font-size: 2.5rem;
+            }
+
+            .gallery-item-overlay-text h3 {
+                font-size: 1rem;
+            }
+
+            .gallery-item-overlay-text p {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ================================================
+         HEADER / NAVBAR
+         ================================================ -->
+    <header>
+        <nav class="container flex-between">
+            <!-- Logo -->
+            <div class="logo">
+                🏍️ <span>Yelvi</span> Motor
+            </div>
+            
+            <!-- Hamburger Menu -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <!-- Menu Navigasi -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+                <li><a href="layanan.html">Layanan</a></li>
+                <li><a href="galeri.html" class="active">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ================================================
+         HERO SECTION
+         ================================================ -->
+    <section class="hero" style="min-height: 300px; padding: 40px 0;">
+        <div class="hero-content">
+            <h1>Galeri <span>Yelvi Motor</span></h1>
+            <p>Lihat Koleksi Foto Bengkel dan Hasil Kerja Kami</p>
+        </div>
+    </section>
+
+    <!-- ================================================
+         SECTION PENGANTAR GALERI
+         ================================================ -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galeri <span class="text-red">Bengkel</span></h2>
+                <p>Koleksi foto dari bengkel, proses servis, dan kepuasan pelanggan kami</p>
+            </div>
+
+            <!-- Intro Text -->
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 40px; color: var(--color-gray);">
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    Yelvi Motor bangga menampilkan galeri lengkap dari fasilitas bengkel yang modern, 
+                    proses servis yang profesional, dan kepuasan pelanggan yang terus berkembang. 
+                    Setiap foto menceritakan komitmen kami untuk memberikan layanan terbaik.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================
+         SECTION GALERI GRID
+         ================================================ -->
+    <section class="section" style="background-color: var(--color-light);">
+        <div class="container">
+            <!-- Filter/Kategori (Optional) -->
+            <div style="text-align: center; margin-bottom: 50px;">
+                <p style="color: var(--color-gray); margin-bottom: 15px;">Kategori Galeri:</p>
+                <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                    <button style="padding: 8px 20px; border: 2px solid var(--color-red); background-color: var(--color-red); color: white; border-radius: 20px; cursor: pointer; font-weight: 600; transition: var(--transition);" onmouseover="this.style.backgroundColor='var(--color-red-dark)'" onmouseout="this.style.backgroundColor='var(--color-red)'">Semua</button>
+                    <button style="padding: 8px 20px; border: 2px solid var(--color-red); background-color: transparent; color: var(--color-red); border-radius: 20px; cursor: pointer; font-weight: 600; transition: var(--transition);" onmouseover="this.style.backgroundColor='var(--color-red)'; this.style.color='white'" onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--color-red)'">Bengkel</button>
+                    <button style="padding: 8px 20px; border: 2px solid var(--color-red); background-color: transparent; color: var(--color-red); border-radius: 20px; cursor: pointer; font-weight: 600; transition: var(--transition);" onmouseover="this.style.backgroundColor='var(--color-red)'; this.style.color='white'" onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--color-red)'">Servis</button>
+                    <button style="padding: 8px 20px; border: 2px solid var(--color-red); background-color: transparent; color: var(--color-red); border-radius: 20px; cursor: pointer; font-weight: 600; transition: var(--transition);" onmouseover="this.style.backgroundColor='var(--color-red)'; this.style.color='white'" onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--color-red)'">Produk</button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid 3 Kolom -->
+            <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item">
+                    <div class="gallery-item-image">🏢</div>
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-overlay-text">
+                            <h3>Bengkel Kami</h3>
+                            <p>Fasilitas modern dan lengkap</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item">
+                    <div class="gallery-item-image">🔧</div>
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-overlay-text">
+                            <h3>Proses Servis</h3>
+                            <p>Teknisi profesional bekerja</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item">
+                    <div class="gallery-item-image">⚙️</div>
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-overlay-text">
+                            <h3>Peralatan Canggih</h3>
+                            <p>Teknologi terkini untuk diagnosis</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item">
+                    <div class="gallery-item-image">🏍️</div>
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-overlay-text">
+                            <h3>Motor Pelanggan</h3>
+                            <p>Hasil servis yang memuaskan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item">
+                    <div class="gallery-item-image">👥</div>
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-overlay-text">
+                            <h3>Tim Profesional</h3>
+                            <p>Teknisi bersertifikat kami</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item">
+                    <div class="gallery-item-image">⭐</div>
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-overlay-text">
+                            <h3>Kepuasan Pelanggan</h3>
+                            <p>Testimoni positif dari ribuan pelanggan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item">
+                    <div class="gallery-item-image">🛢️</div>
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-overlay-text">
+                            <h3>Spare Part Original</h3>
+                            <p>Suku cadang berkualitas premium</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 8 -->
+                <div class="gallery-item">
+                    <div class="gallery-item-image">💦</div>
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-overlay-text">
+                            <h3>Cuci Motor Premium</h3>
+                            <p>Layanan pencucian profesional</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 9 -->
+                <div class="gallery-item">
+                    <div class="gallery-item-image">✓</div>
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-overlay-text">
+                            <h3>Kualitas Terjamin</h3>
+                            <p>Standar kerja yang tinggi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================
+         SECTION STATISTIK GALERI
+         ================================================ -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pencapaian <span class="text-red">Yelvi Motor</span></h2>
+                <p>Statistik dan milestone yang kami raih</p>
+            </div>
+
+            <!-- Grid Statistik 4 Kolom -->
+            <div class="grid grid-3" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <!-- Statistik 1 -->
+                <div style="text-align: center; padding: 30px; background-color: var(--color-light); border-radius: 12px;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--color-red); margin-bottom: 10px;">5000+</div>
+                    <h3 style="color: var(--color-black); font-size: 1.2rem; margin-bottom: 5px;">Pelanggan Puas</h3>
+                    <p style="color: var(--color-gray);">Telah melayani ribuan pelanggan setia</p>
+                </div>
+
+                <!-- Statistik 2 -->
+                <div style="text-align: center; padding: 30px; background-color: var(--color-light); border-radius: 12px;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--color-red); margin-bottom: 10px;">15+</div>
+                    <h3 style="color: var(--color-black); font-size: 1.2rem; margin-bottom: 5px;">Tahun Pengalaman</h3>
+                    <p style="color: var(--color-gray);">Melayani industri otomotif sejak 2008</p>
+                </div>
+
+                <!-- Statistik 3 -->
+                <div style="text-align: center; padding: 30px; background-color: var(--color-light); border-radius: 12px;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--color-red); margin-bottom: 10px;">100+</div>
+                    <h3 style="color: var(--color-black); font-size: 1.2rem; margin-bottom: 5px;">Peralatan Modern</h3>
+                    <p style="color: var(--color-gray);">Fasilitas lengkap dan teknologi terkini</p>
+                </div>
+
+                <!-- Statistik 4 -->
+                <div style="text-align: center; padding: 30px; background-color: var(--color-light); border-radius: 12px;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--color-red); margin-bottom: 10px;">24/7</div>
+                    <h3 style="color: var(--color-black); font-size: 1.2rem; margin-bottom: 5px;">Layanan Darurat</h3>
+                    <p style="color: var(--color-gray);">Siap membantu kapan saja Anda butuh</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================
+         SECTION FITUR HALAMAN GALERI
+         ================================================ -->
+    <section class="section" style="background-color: var(--color-light);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Jelajahi <span class="text-red">Galeri</span> Kami</h2>
+                <p>Cara menggunakan galeri untuk melihat pengalaman kami</p>
+            </div>
+
+            <!-- Tips Grid -->
+            <div class="grid grid-3">
+                <!-- Tip 1 -->
+                <div class="info-box">
+                    <h4 style="color: var(--color-red); margin-bottom: 10px;">🖱️ Hover untuk Detail</h4>
+                    <p>Arahkan kursor Anda ke setiap gambar galeri untuk melihat deskripsi dan detail tentang foto tersebut.</p>
+                </div>
+
+                <!-- Tip 2 -->
+                <div class="info-box">
+                    <h4 style="color: var(--color-red); margin-bottom: 10px;">🔍 Filter Kategori</h4>
+                    <p>Gunakan tombol filter kategori di atas untuk melihat gambar berdasarkan kategori tertentu.</p>
+                </div>
+
+                <!-- Tip 3 -->
+                <div class="info-box">
+                    <h4 style="color: var(--color-red); margin-bottom: 10px;">📱 Responsive Design</h4>
+                    <p>Galeri kami responsif dan dapat dilihat dengan sempurna di desktop, tablet, dan mobile Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================
+         SECTION CTA
+         ================================================ -->
+    <section class="section" style="background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="margin-bottom: 20px;">Tertarik dengan Layanan Kami?</h2>
+            <p style="color: rgba(255, 255, 255, 0.9); margin-bottom: 30px;">Hubungi kami sekarang dan dapatkan penawaran spesial untuk kendaraan Anda</p>
+            <a href="kontak.html" class="btn">Hubungi Sekarang</a>
+        </div>
+    </section>
+
+    <!-- ================================================
+         FOOTER
+         ================================================ -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Column 1: Tentang -->
+                <div class="footer-section">
+                    <h4>Yelvi Motor</h4>
+                    <p>Bengkel motor modern yang melayani dengan sepenuh hati untuk kepuasan pelanggan.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">f</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="WhatsApp">💬</a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Menu Cepat -->
+                <div class="footer-section">
+                    <h4>Menu Cepat</h4>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="tentang.html">Tentang Kami</a></li>
+                        <li><a href="layanan.html">Layanan</a></li>
+                        <li><a href="galeri.html">Galeri</a></li>
+                        <li><a href="kontak.html">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Kontak -->
+                <div class="footer-section">
+                    <h4>Hubungi Kami</h4>
+                    <p>📍 Jl. Lintas Sumatra, Bangko, Merangin, Jambi</p>
+                    <p>📞 (0747) 1234-567</p>
+                    <p>💬 +62 812-3456-7890</p>
+                    <p>✉️ info@yelvimotor.com</p>
+                </div>
+
+                <!-- Column 4: Jam Operasional -->
+                <div class="footer-section">
+                    <h4>Jam Operasional</h4>
+                    <p>Senin - Jumat: 08:00 - 17:00</p>
+                    <p>Sabtu: 08:00 - 15:00</p>
+                    <p>Minggu: Tutup</p>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 Yelvi Motor. Semua Hak Dilindungi. | Dibuat dengan ❤️ untuk pelanggan setia kami</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================================================
+         HAMBURGER MENU SCRIPT
+         ================================================ -->
+    <script>
+        // Toggle hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Close menu when clicking on a link
+            const navLinks = navMenu.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(event) {
+                const isClickedInsideNav = navMenu.contains(event.target);
+                const isClickedOnHamburger = hamburger.contains(event.target);
+                
+                if (!isClickedInsideNav && !isClickedOnHamburger) {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

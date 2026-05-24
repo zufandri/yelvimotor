@@ -1,0 +1,37 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="awardGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="ribbonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d32f2f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#b71c1c;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Ribbon Left -->
+  <rect x="40" y="30" width="80" height="120" fill="url(#ribbonGradient)" opacity="0.9"/>
+  
+  <!-- Ribbon Right -->
+  <rect x="280" y="30" width="80" height="120" fill="url(#ribbonGradient)" opacity="0.9"/>
+  
+  <!-- Medal Circle 1 (Background) -->
+  <circle cx="200" cy="180" r="110" fill="url(#awardGradient)" stroke="#DAA520" stroke-width="3"/>
+  
+  <!-- Medal Circle 2 (Inner) -->
+  <circle cx="200" cy="180" r="90" fill="url(#awardGradient)" stroke="#FFD700" stroke-width="2" opacity="0.8"/>
+  
+  <!-- Star Top -->
+  <polygon points="200,50 210,90 250,90 220,120 230,160 200,130 170,160 180,120 150,90 190,90" fill="#b71c1c" opacity="0.9"/>
+  
+  <!-- Central Badge -->
+  <circle cx="200" cy="180" r="70" fill="#FFF8DC" stroke="#d32f2f" stroke-width="3"/>
+  
+  <!-- Text/Icon -->
+  <text x="200" y="200" text-anchor="middle" dy="0.3em" font-size="50" fill="#d32f2f" font-weight="bold">✓</text>
+  
+  <!-- Bottom Text -->
+  <text x="200" y="280" text-anchor="middle" font-size="16" fill="#333" font-weight="bold">TERPERCAYA</text>
+  <text x="200" y="305" text-anchor="middle" font-size="14" fill="#666">Sejak 2008</text>
+</svg>
